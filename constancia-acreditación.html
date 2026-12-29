@@ -1,0 +1,449 @@
+\<!DOCTYPE html>
+
+\<html lang="es">
+\<head>
+\<meta charset="UTF-8">
+\<meta name="viewport" content="width=device-width, initial-scale=1.0">
+\<meta name="description" content="Plataforma de verificación de constancias y acreditaciones profesionales emitidas por Tasaciones de Arte.">
+\<title>Verificación de Constancias | Tasaciones de Arte\</title>
+
+\<link href="[https://fonts.googleapis.com/css2?family=Inter\:wght@300;400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Inter\:wght@300;400;500;600;700\&display=swap)" rel="stylesheet">
+
+\<style>
+\:root {
+&#x20; \--bg: #0a1220;
+&#x20; \--card: #020617;
+&#x20; \--text: #e2e8f0;
+&#x20; \--muted: #94a3b8;
+&#x20; \--subtle: #64748b;
+&#x20; \--line: rgba(148,163,184,.15);
+&#x20; \--green: #25D366;
+&#x20; \--blue: #93c5fd;
+}
+
+\* { box-sizing: border-box; }
+
+body {
+&#x20; margin: 0;
+&#x20; min-height: 100vh;
+&#x20; display: flex;
+&#x20; flex-direction: column;
+&#x20; font-family: 'Inter', sans-serif;
+&#x20; background: var(--bg);
+&#x20; color: var(--text);
+}
+
+.nav {
+&#x20; position: fixed;
+&#x20; inset: 0 0 auto 0;
+&#x20; padding: 18px;
+&#x20; display: flex;
+&#x20; justify-content: center;
+&#x20; gap: 30px;
+&#x20; background: rgba(10,15,28,.88);
+&#x20; backdrop-filter: blur(10px);
+&#x20; z-index: 1000;
+}
+
+.nav a {
+&#x20; color: #cbd5f5;
+&#x20; text-decoration: none;
+&#x20; font-size: 13px;
+&#x20; white-space: nowrap;
+}
+
+.container {
+&#x20; width: min(760px, 100%);
+&#x20; margin: 112px auto 55px;
+&#x20; padding: 0 20px;
+&#x20; flex: 1;
+}
+
+.intro {
+&#x20; text-align: center;
+&#x20; margin-bottom: 25px;
+}
+
+.intro h1 {
+&#x20; margin: 0 0 9px;
+&#x20; font-size: clamp(22px, 4vw, 29px);
+&#x20; font-weight: 600;
+}
+
+.intro p {
+&#x20; color: var(--muted);
+&#x20; font-size: 13px;
+&#x20; line-height: 1.6;
+}
+
+.verification-card {
+&#x20; background: var(--card);
+&#x20; border: 1px solid var(--line);
+&#x20; border-radius: 14px;
+&#x20; padding: 36px;
+}
+
+.header-status {
+&#x20; text-align: center;
+&#x20; margin-bottom: 30px;
+&#x20; padding-bottom: 25px;
+&#x20; border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+&#x20; color: var(--muted);
+&#x20; font-size: 11px;
+&#x20; text-transform: uppercase;
+&#x20; letter-spacing: 1.6px;
+}
+
+.status-badge {
+&#x20; display: inline-flex;
+&#x20; align-items: center;
+&#x20; gap: 8px;
+&#x20; padding: 9px 16px;
+&#x20; border-radius: 24px;
+&#x20; color: var(--green);
+&#x20; background: rgba(37,211,102,.09);
+&#x20; border: 1px solid rgba(37,211,102,.7);
+&#x20; font-size: 13px;
+&#x20; font-weight: 600;
+}
+
+.status-badge.invalid {
+&#x20; color: #fca5a5;
+&#x20; background: rgba(239,68,68,.08);
+&#x20; border-color: rgba(239,68,68,.7);
+}
+
+.status-dot {
+&#x20; width: 8px;
+&#x20; height: 8px;
+&#x20; border-radius: 50%;
+&#x20; background: currentColor;
+}
+
+.info-group {
+&#x20; margin: 0 0 19px;
+}
+
+.info-label {
+&#x20; margin-bottom: 5px;
+&#x20; color: var(--subtle);
+&#x20; font-size: 10px;
+&#x20; text-transform: uppercase;
+&#x20; letter-spacing: .8px;
+}
+
+.info-value {
+&#x20; color: var(--text);
+&#x20; font-size: 14px;
+&#x20; line-height: 1.6;
+&#x20; overflow-wrap: anywhere;
+}
+
+.info-value strong {
+&#x20; color: #cbd5f5;
+&#x20; font-weight: 600;
+}
+
+.code-value {
+&#x20; color: var(--blue);
+&#x20; font-family: monospace;
+&#x20; font-size: 16px;
+&#x20; font-weight: 700;
+}
+
+.details {
+&#x20; display: grid;
+&#x20; grid-template-columns: 1fr 1fr;
+&#x20; gap: 0 24px;
+}
+
+.observation-box {
+&#x20; margin-top: 26px;
+&#x20; padding: 16px 18px;
+&#x20; background: rgba(30,41,59,.48);
+&#x20; border-left: 3px solid #64748b;
+&#x20; border-radius: 0 8px 8px 0;
+}
+
+.observation-box p {
+&#x20; margin: 0;
+&#x20; color: var(--muted);
+&#x20; font-size: 12.5px;
+&#x20; line-height: 1.65;
+}
+
+.qr-area {
+&#x20; display: flex;
+&#x20; align-items: center;
+&#x20; gap: 18px;
+&#x20; margin-top: 27px;
+&#x20; padding-top: 22px;
+&#x20; border-top: 1px solid var(--line);
+}
+
+.qr-area img {
+&#x20; width: 112px;
+&#x20; height: 112px;
+&#x20; padding: 7px;
+&#x20; background: white;
+&#x20; border-radius: 8px;
+}
+
+.qr-copy {
+&#x20; color: var(--muted);
+&#x20; font-size: 12px;
+&#x20; line-height: 1.6;
+}
+
+.qr-copy strong {
+&#x20; display: block;
+&#x20; color: #cbd5f5;
+&#x20; margin-bottom: 4px;
+}
+
+.search-panel {
+&#x20; margin-top: 22px;
+&#x20; padding: 20px;
+&#x20; border: 1px solid var(--line);
+&#x20; border-radius: 12px;
+&#x20; background: rgba(15,23,42,.65);
+}
+
+.search-panel label {
+&#x20; display: block;
+&#x20; margin-bottom: 9px;
+&#x20; color: #cbd5e1;
+&#x20; font-size: 12px;
+&#x20; font-weight: 500;
+}
+
+.search-row {
+&#x20; display: flex;
+&#x20; gap: 9px;
+}
+
+.search-row input {
+&#x20; min-width: 0;
+&#x20; flex: 1;
+&#x20; padding: 12px 13px;
+&#x20; border: 1px solid #334155;
+&#x20; border-radius: 7px;
+&#x20; color: var(--text);
+&#x20; background: #0b1425;
+&#x20; font: inherit;
+&#x20; font-size: 13px;
+}
+
+.search-row button {
+&#x20; padding: 0 17px;
+&#x20; border: 0;
+&#x20; border-radius: 7px;
+&#x20; color: #07111f;
+&#x20; background: #cbd5e1;
+&#x20; font-size: 12px;
+&#x20; font-weight: 700;
+&#x20; cursor: pointer;
+}
+
+.search-help {
+&#x20; color: var(--subtle);
+&#x20; font-size: 11px;
+}
+
+.footer-note {
+&#x20; margin-top: 24px;
+&#x20; text-align: center;
+&#x20; color: var(--subtle);
+&#x20; font-size: 11px;
+&#x20; line-height: 1.6;
+}
+
+footer {
+&#x20; padding: 32px 18px;
+&#x20; border-top: 1px solid rgba(148,163,184,.07);
+&#x20; color: var(--subtle);
+&#x20; text-align: center;
+&#x20; font-size: 12px;
+&#x20; line-height: 1.8;
+}
+
+footer a {
+&#x20; color: #94a3b8;
+&#x20; text-decoration: none;
+&#x20; margin: 0 5px;
+}
+
+@media (max-width: 768px) {
+&#x20; .nav {
+&#x20;   justify-content: flex-start;
+&#x20;   gap: 17px;
+&#x20;   padding: 13px 15px;
+&#x20;   overflow-x: auto;
+&#x20; }
+
+&#x20; .container {
+&#x20;   margin-top: 88px;
+&#x20; }
+
+&#x20; .verification-card {
+&#x20;   padding: 25px 20px;
+&#x20; }
+
+&#x20; .details {
+&#x20;   grid-template-columns: 1fr;
+&#x20; }
+
+&#x20; .qr-area img {
+&#x20;   width: 96px;
+&#x20;   height: 96px;
+&#x20; }
+
+&#x20; .search-row {
+&#x20;   flex-direction: column;
+&#x20; }
+
+&#x20; .search-row button {
+&#x20;   padding: 12px;
+&#x20; }
+}
+\</style>
+
+\</head>
+
+\<body>
+
+\<nav class="nav">
+&#x20; \<a href="index.html">Inicio\</a>
+&#x20; \<a href="servicio.html">Servicio de Tasación\</a>
+&#x20; \<a href="bitacora.html">Bitácora profesional\</a>
+&#x20; \<a href="ranking.html">Ranking\</a>
+&#x20; \<a href="contacto.html">Contacto\</a>
+\</nav>
+
+\<main class="container">
+
+\<div class="intro">
+&#x20; \<h1>Verificación de constancias\</h1>
+&#x20; \<p>Consulta las constancias y acreditaciones profesionales emitidas por la Oficina Profesional Tasaciones de Arte.\</p>
+\</div>
+
+\<section class="verification-card">
+
+\<div class="header-status">
+&#x20; \<p class="eyebrow">Registro de verificación documental\</p>
+
+&#x20; \<div id="statusBadge" class="status-badge">
+&#x20;   \<span class="status-dot">\</span>
+&#x20;   \<span id="statusText">Documento registrado\</span>
+&#x20; \</div>
+\</div>
+
+\<div class="info-group">
+&#x20; \<div class="info-label">Código de verificación\</div>
+&#x20; \<div class="info-value code-value" id="code">—\</div>
+\</div>
+
+\<div class="info-group">
+&#x20; \<div class="info-label">Tipo de documento\</div>
+&#x20; \<div class="info-value" id="type">—\</div>
+\</div>
+
+\<div class="info-group">
+&#x20; \<div class="info-label">Persona acreditada\</div>
+&#x20; \<div class="info-value" id="person">—\</div>
+\</div>
+
+\<div class="details">
+
+&#x20; \<div class="info-group">
+&#x20;   \<div class="info-label">Emisor\</div>
+&#x20;   \<div class="info-value" id="issuer">—\</div>
+&#x20; \</div>
+
+&#x20; \<div class="info-group">
+&#x20;   \<div class="info-label">Fecha de emisión\</div>
+&#x20;   \<div class="info-value" id="date">—\</div>
+&#x20; \</div>
+
+&#x20; \<div class="info-group">
+&#x20;   \<div class="info-label">Proyecto / expediente\</div>
+&#x20;   \<div class="info-value" id="project">—\</div>
+&#x20; \</div>
+
+&#x20; \<div class="info-group">
+&#x20;   \<div class="info-label">Periodo acreditado\</div>
+&#x20;   \<div class="info-value" id="period">—\</div>
+&#x20; \</div>
+
+\</div>
+
+\<div class="info-group">
+&#x20; \<div class="info-label">Participación acreditada\</div>
+&#x20; \<div class="info-value" id="role">—\</div>
+\</div>
+
+\<div class="info-group">
+&#x20; \<div class="info-label">Alcance / actividades\</div>
+&#x20; \<div class="info-value" id="scope">—\</div>
+\</div>
+
+\<div class="observation-box">
+&#x20; \<div class="info-label">Observación\</div>
+&#x20; \<p id="observation">\</p>
+\</div>
+
+\<div class="qr-area">
+&#x20; \<img id="qrImage" alt="Código QR de verificación">
+
+&#x20; \<div class="qr-copy">
+&#x20;   \<strong>Verificación mediante código QR\</strong>
+&#x20;   Escanee el código para abrir esta ficha de verificación.
+&#x20; \</div>
+\</div>
+
+\</section>
+
+\<section class="search-panel">
+
+\<label for="codeInput">Consultar otra constancia por código\</label>
+
+\<div class="search-row">
+&#x20; \<input id="codeInput" type="text"
+&#x20; placeholder="Introduzca el código de verificación">
+
+\<button type="button" onclick="lookupCode()">Verificar\</button>
+
+\</div>
+
+\<p class="search-help">
+También puede consultar directamente mediante la dirección web y el parámetro ?codigo=.
+\</p>
+
+\</section>
+
+\<p class="footer-note">
+Esta página tiene como finalidad verificar los datos esenciales del documento emitido.
+No sustituye la constancia original.
+\</p>
+
+\</main>
+
+\<footer>
+
+© 2026 TASACIONES DE ARTE | MARCO CABRERA – PERITO TASADOR DE ARTE
+
+\<br>\<br>
+
+\<a href="y-aviso-legal.html">Aviso legal\</a> ·
+\<a href="y-politicadeprivacidad.html">Política de privacidad\</a> ·
+\<a href="y-politica-cookies.html">Política de cookies\</a> ·
+\<a href="y-libro-reclamaciones.html">Libro de reclamaciones\</a>
+
+\</footer>
+
+\<script>  /\* =========================================    REGISTRO DE CONSTANCIAS    Añadir aquí los siguientes documentos. ========================================= \*/  const DOCUMENTS = {  "TA-2026-1229-MAH-001": {  type: "Constancia de participación profesional",  person: "Mónica Arana Huaranca",  issuer: "Mgtr. Marco Iván Cabrera Hernández – Licenciado en Arte, Perito Tasador de Arte Registrado, Perito Adscrito N.º 75.",  date: "29 de diciembre de 2026",  project: "Proceso de tasación y documentación de obras de arte – Club Centro Social de Ica. Colección Pinacoteca Dr. Fernando Benavides Santana.",  period: "Del 27 de enero al 19 de junio de 2023.",  role: "Investigadora histórico-artística.",  scope: "Investigación y recopilación de información histórico-artística, biográfica y documental relativa a autores y obras. La información aportada sirvió como insumo para la identificación de los bienes, elaboración de fichas identificatorias y labores de fichaje, catalogación e inventario de la colección.",  observation: "La constancia acredita la participación profesional descrita en el documento emitido. No atribuye a la investigadora la autoría de los informes de tasación ni de las decisiones valorativas, que corresponden al perito responsable."  }  };  /\* =========================================    FUNCIONES DE VERIFICACIÓN ========================================= \*/  const DEFAULT_CODE = "TA-2026-1229-MAH-001";  function currentPageUrl(code) {  const url = new URL(window\.location.href);  url.search = ""; url.hash = "";  url.searchParams.set("codigo", code);  return url.toString();  }  function showDocument(code) {  const key = String(code || "").trim().toUpperCase();  const doc = DOCUMENTS[key];  const badge = document.getElementById("statusBadge");  if (!doc) {  badge.classList.add("invalid");  document.getElementById("statusText").textContent = "Código no encontrado";  document.getElementById("code").textContent = key || "No indicado";  ["type","person","issuer","date","project","period","role","scope"].forEach(id => {  document.getElementById(id).textContent = "No existe un registro asociado a este código.";  });  document.getElementById("observation").textContent = "Verifique que el código haya sido escrito correctamente. Si considera que existe un error, comuníquese con el emisor.";  document.getElementById("qrImage").style.display = "none";  return;  }  badge.classList.remove("invalid");  document.getElementById("statusText").textContent = "Documento registrado";  document.getElementById("code").textContent = key;  document.getElementById("type").textContent = doc.type;  document.getElementById("person").textContent = doc.person;  document.getElementById("issuer").textContent = doc.issuer;  document.getElementById("date").textContent = doc.date;  document.getElementById("project").textContent = doc.project;  document.getElementById("period").textContent = doc.period;  document.getElementById("role").textContent = doc.role;  document.getElementById("scope").textContent = doc.scope;  document.getElementById("observation").textContent = doc.observation;  const qr = document.getElementById("qrImage");  qr.style.display = "block";  qr.src = "[https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=](https://api.qrserver.com/v1/create-qr-code/?size=220x220\&margin=8\&data=)" + encodeURIComponent(currentPageUrl(key));  document.getElementById("codeInput").value = key;  }  function lookupCode() {  const value = document.getElementById("codeInput").value.trim();  if (!value) return;  const url = new URL(window\.location.href);  url.searchParams.set("codigo", value.toUpperCase());  window\.location.href = url.toString();  }  /\* CARGA DEL DOCUMENTO \*/  const params = new URLSearchParams(window\.location.search);  showDocument(params.get("codigo") || DEFAULT_CODE);  \</script>
+
+\</body> \</html>
